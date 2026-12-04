@@ -1,0 +1,13 @@
+bloc;n;taux_%;lift@10;pr_auc;dispositif;lift_global
+quart 1;2059;11.41;4.59;0.4624;decoupage aleatoire;4.78
+quart 2;2059;11.07;4.87;0.5059;decoupage aleatoire;4.78
+quart 3;2059;11.32;4.85;0.5291;decoupage aleatoire;4.78
+quart 4;2061;11.26;4.85;0.454;decoupage aleatoire;4.78
+quart 1;2059;7.97;0.79;0.0784;chronologique;1.08
+quart 2;2059;23.46;1.57;0.3188;chronologique;1.08
+quart 3;2059;39.83;0.8;0.3919;chronologique;1.08
+quart 4;2061;52.06;0.52;0.4665;chronologique;1.08
+quart 1;2059;7.97;1.52;0.1157;fenetre glissante;2.21
+quart 2;2059;23.46;1.7;0.3317;fenetre glissante;2.21
+quart 3;2059;39.83;1.58;0.5267;fenetre glissante;2.21
+quart 4;2061;52.06;1.42;0.6824;fenetre glissante;2.21

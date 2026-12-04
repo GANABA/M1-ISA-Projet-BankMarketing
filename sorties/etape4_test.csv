@@ -1,0 +1,7 @@
+modele;pr_auc;roc_auc;lift@5;captees@5;lift@10;captees@10;lift@20;captees@20;protocole;exactitude
+regression logistique;0.4583;0.7937;5.6;260;4.46;414;3.23;599;aleatoire;0.9003
+foret aleatoire;0.4895;0.8067;5.84;271;4.75;441;3.31;615;aleatoire;0.9033
+gradient boosting;0.4887;0.814;5.73;266;4.74;440;3.35;621;aleatoire;0.9031
+regression logistique;0.2988;0.386;1.55;197;1.33;339;1.06;537;chronologique;0.6935
+foret aleatoire;0.5445;0.7385;2.16;274;2.13;540;2.04;1037;chronologique;0.6917
+gradient boosting;0.4224;0.6185;1.71;217;1.49;378;1.39;704;chronologique;0.6974

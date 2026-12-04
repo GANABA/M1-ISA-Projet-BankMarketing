@@ -32,7 +32,9 @@ Projet-BankMarketing/
 ├── data/         jeu de données brut, non modifié
 ├── notebooks/    les notebooks, dans l'ordre des étapes de l'énoncé
 │   ├── outils.py          fonctions d'affichage (reprises du TD2)
-│   └── 01_exploration.ipynb
+│   ├── 01_exploration.ipynb
+│   ├── 02_preparation.ipynb
+│   └── 03_modelisation.ipynb
 ├── figures/      figures produites par les notebooks
 ├── references/   état de l’art et articles de référence
 └── sorties/      tableaux exportés pour le rapport
@@ -72,7 +74,42 @@ notebook :
   4,8 % / 11,1 % / 30,8 % en chronologique).
 
 **Notebook 03 — étape 4** (chaîne du TD3) : `load_data_and_parameters` →
-`rebalance_classes` → `split_data` → entraînement, réglage et évaluation.
+`rebalance_classes` → entraînement, sélection de variables et évaluation.
+
+Trois modèles sont comparés — régression logistique, forêt aléatoire et
+gradient boosting — sur les deux protocoles de découpage, en **PR-AUC et
+lift@k**. Les quatre contributions annoncées dans l'état de l'art y sont
+mesurées.
+
+## Résultats de l'étape 4
+
+| Mesure | Valeur |
+| --- | --- |
+| Modèle retenu | Forêt aléatoire, sans rééquilibrage |
+| PR-AUC sur le jeu de test (découpage aléatoire) | 0,4895 |
+| lift à 10 % des appels | 4,75 — 441 souscriptions pour 824 appels, contre 93 au hasard |
+| Rappel atteint | 47,5 % des souscripteurs avec 10 % des appels |
+| Exactitude | 90,3 %, contre 88,7 % sans aucun modèle |
+
+Quatre résultats méthodologiques, qui font l'objet du rapport :
+
+- **SMOTE dégrade le rangement** : 3 points de PR-AUC perdus. Le rééquilibrage
+  sert à déplacer un seuil de décision, pas à améliorer un classement. Il n'est
+  donc pas appliqué.
+- **`duration` vaut 0,146 point de ROC-AUC** à elle seule (0,805 → 0,951). Une
+  seule variable interdite apporte plus que tout le travail de modélisation, ce
+  qui explique une partie des performances annoncées dans la littérature.
+- **Le découpage chronologique fait tomber le lift sous 1**, c'est-à-dire
+  en dessous d'une liste tirée au hasard. Les indicateurs macroéconomiques
+  agissent comme variable confondante : le modèle reconnaît la période, pas le
+  client.
+- **À l'intérieur d'une période homogène, le gain réel est de 1,4 à 1,7**,
+  après réapprentissage sur une fenêtre récente. C'est le chiffre honnête, et
+  il impose de réapprendre le modèle régulièrement.
+
+La sélection par `RFECV` retient `deja_contacte` et retire `previous` : c'est le
+franchissement du seuil entre zéro et au moins un contact qui porte
+l'information, pas le nombre de contacts.
 
 ## Décisions prises au cadrage
 
@@ -85,14 +122,15 @@ notebook :
 
 ## Exécution
 
-Les notebooks s'exécutent depuis le dossier `notebooks/`, avec l'environnement
-Anaconda (`scikit-learn`, `imbalanced-learn`, `seaborn`). Le Python du Microsoft
-Store ne contient pas scikit-learn.
+Les notebooks s'exécutent depuis le dossier `notebooks/`, dans cet ordre.
+Dépendances : `pandas`, `numpy`, `scikit-learn`, `imbalanced-learn`,
+`matplotlib`, `seaborn`.
 
-En ligne de commande, le noyau doit être nommé explicitement :
+En ligne de commande, le noyau doit être nommé explicitement, le seul noyau
+déclaré étant `python3` :
 
 ```
-jupyter nbconvert --to notebook --execute --inplace         --ExecutePreprocessor.kernel_name=python3 01_exploration.ipynb
+python -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel_name=python3 01_exploration.ipynb
 ```
 
 `sorties/output.csv` et `sorties/params.pkl` ne sont **pas** suivis par Git :

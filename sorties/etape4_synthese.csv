@@ -1,0 +1,12 @@
+sujet;resultat;commentaire
+Metriques;PR-AUC et lift@k;L exactitude triviale est de 88,74 % : elle ne mesure rien ici
+Reequilibrage;aucun;SMOTE fait perdre 3 points de PR-AUC pour un objectif de rangement
+Modele retenu;foret aleatoire;PR-AUC 0,4727 en validation contre 0,4646 au gradient boosting
+Ecart entre modeles;environ 3 points de PR-AUC;Le choix du modele n est pas le facteur determinant
+C1 exactitude;90,0 % contre 88,7 % sans modele;Gain d un point en exactitude, mais lift de 4,75
+C2 fuite duration;ROC-AUC 0,805 a 0,951;0,146 point gagne par une seule variable interdite
+C3 decoupage;lift 4,62 en aleatoire, 0,61 en chronologique;La conjoncture agit comme variable confondante
+C3 periode homogene;lift de 1,4 a 1,7;Gain reel du ciblage, apres reapprentissage sur fenetre recente
+C4 historique;+9,6 points de PR-AUC;Trois variables recodees a partir de pdays et poutcome
+Selection RFECV;deja_contacte retenue, previous retiree;Le seuil compte, pas le nombre de contacts
+Test final;lift@10 de 4,75;441 souscriptions pour 824 appels, contre 93 au hasard

@@ -1,0 +1,4 @@
+modele;pr_auc;roc_auc;lift@5;captees@5;lift@10;captees@10;lift@20;captees@20
+aucun reequilibrage;0.4442;0.7801;5.76;214;4.47;332;3.05;452
+SMOTE;0.4118;0.7679;5.36;199;4.27;317;2.88;428
+class_weight=balanced;0.4453;0.7822;5.6;208;4.49;333;3.03;450

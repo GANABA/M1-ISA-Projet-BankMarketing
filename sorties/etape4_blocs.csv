@@ -1,0 +1,9 @@
+bloc;pr_auc;roc_auc;lift@5;captees@5;lift@10;captees@10;lift@20;captees@20;protocole;p
+profil client seul;0.3152;0.7593;3.98;148;3.57;265;2.68;398;aleatoire;31
+profil + historique;0.4114;0.7808;5.22;194;4.19;311;2.93;435;aleatoire;40
+profil + conjoncture;0.4119;0.8005;5.09;189;4.54;337;3.22;478;aleatoire;36
+toutes les variables;0.4646;0.8046;5.71;212;4.62;343;3.24;481;aleatoire;45
+profil client seul;0.0842;0.3891;0.46;21;0.42;38;0.44;80;chronologique;31
+profil + historique;0.0843;0.3876;0.5;23;0.45;41;0.41;74;chronologique;40
+profil + conjoncture;0.0937;0.4419;0.46;21;0.66;60;0.71;129;chronologique;36
+toutes les variables;0.0937;0.4419;0.46;21;0.66;60;0.71;129;chronologique;45
